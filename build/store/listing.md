@@ -8,6 +8,12 @@ mentions downloading tools on first run or "Check for updates".
 Brand care: the supported sites are named only to say what the app works with (descriptive use), never in the
 name, icon, short description or screenshots' captions, and the description states there's no affiliation.
 
+## Status
+
+- 2026-12-12: version 1.0.0.0 submitted for certification (Store ID 9MVTSX9SGRVD), set to publish automatically once
+  it passes. Before each new release: rebuild with `build/build-msix.ps1 -RefreshTools` (current yt-dlp), bump
+  `<Version>` in the csproj, and fill "What's new in this version".
+
 ---
 
 ## Pricing and availability
@@ -15,7 +21,7 @@ name, icon, short description or screenshots' captions, and the description stat
 - **Markets:** all markets
 - **Visibility:** Public audience, discoverable in the Store
 - **Pricing:** Free (no trial, no in-app purchases)
-- **Release:** "Manually" (check the listing once certified, then publish)
+- **Release:** as soon as it passes certification
 
 ## Properties
 
