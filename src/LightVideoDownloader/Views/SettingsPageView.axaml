@@ -103,9 +103,13 @@
                     <ui:FASymbolIconSource Symbol="Sync" />
                 </ui:FASettingsExpander.IconSource>
                 <ui:FASettingsExpander.Footer>
-                    <Button Content="Check for updates" Command="{Binding UpdateYtDlpCommand}" />
+                    <Button Content="Check for updates" Command="{Binding UpdateYtDlpCommand}"
+                            IsVisible="{Binding CanUpdateYtDlp}" />
                 </ui:FASettingsExpander.Footer>
-                <ui:FASettingsExpanderItem Content="If a site stops working, updating yt-dlp usually fixes it." />
+                <ui:FASettingsExpanderItem Content="If a site stops working, updating yt-dlp usually fixes it."
+                                           IsVisible="{Binding CanUpdateYtDlp}" />
+                <ui:FASettingsExpanderItem IsVisible="{Binding IsStoreEdition}"
+                                           Content="Included with the app. New yt-dlp versions arrive with app updates from the Microsoft Store." />
                 <ui:FASettingsExpanderItem>
                     <SelectableTextBlock Text="{Binding UpdateOutput}" TextWrapping="Wrap" FontFamily="Consolas,monospace" />
                 </ui:FASettingsExpanderItem>

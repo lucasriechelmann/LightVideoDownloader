@@ -42,7 +42,10 @@ public partial class App : Application
             return http;
         });
         s.AddSingleton<ISettingsService>(_ => new SettingsService(AppPaths.SettingsFile));
-        s.AddSingleton<IToolManager>(sp => new ToolManager(AppPaths.ToolsDir, sp.GetRequiredService<HttpClient>()));
+        // The Store build ships its tools inside the package (Store policy: no executable downloads after install).
+        s.AddSingleton<IToolManager>(sp => PackageIdentity.IsPackaged
+            ? new ToolManager(AppPaths.BundledToolsDir, sp.GetRequiredService<HttpClient>(), bundled: true)
+            : new ToolManager(AppPaths.ToolsDir, sp.GetRequiredService<HttpClient>()));
         s.AddSingleton<IYtDlpService, YtDlpService>();
         s.AddSingleton<IFolderPicker, FolderPicker>();
         s.AddSingleton<IThemeService, ThemeService>();

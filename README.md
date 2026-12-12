@@ -25,9 +25,23 @@ The app downloads the tools it needs into its data folder automatically:
 | Deno | JavaScript runtime yt-dlp needs for full YouTube support | github.com/denoland/deno releases |
 
 Tools folder: `%LOCALAPPDATA%\LightVideoDownloader\tools` (Windows) or `~/.local/share/LightVideoDownloader/tools` (Linux).
-If yt-dlp / ffmpeg / deno are already on your `PATH` they are used instead (on Linux the system ffmpeg is preferred). On Linux, `tar` with xz support is required to unpack ffmpeg (present on all mainstream distros).
+The app always uses its own yt-dlp (so it can keep it current); if ffmpeg or deno are already on your `PATH` they are used instead (on Linux the system ffmpeg is preferred). On Linux, `tar` with xz support is required to unpack ffmpeg (present on all mainstream distros).
 
 If a site stops working, use **Settings → yt-dlp → Check for updates**.
+
+## Microsoft Store edition
+
+`build/build-msix.ps1` builds an MSIX for the Microsoft Store (`-Install` also registers it locally for testing;
+needs Developer Mode). The Store edition **ships yt-dlp, the LGPL build of FFmpeg and Deno inside the package**,
+because Store policy forbids downloading executable code after install. At runtime the app detects it's packaged
+(`PackageIdentity`) and then never downloads tools or offers "Check for updates": new yt-dlp versions arrive as Store
+updates (rebuild with `-RefreshTools` before each release). Licence notices for the bundled tools are written to
+`tools\THIRD-PARTY-NOTICES.txt` in the package.
+
+- Partner Center identity: `build/store/identity.json`
+- Listing text, certification notes and IARC answers: `build/store/listing.md`
+- Privacy policy and website: `docs/` (GitHub Pages)
+- Icons: `python -I build/make-icons.py` renders the app `.ico` and every Store logo from `src/LightVideoDownloader/Assets/app-icon.svg` (needs Inkscape)
 
 ## Build & run
 

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · Light Video Downloader</title>
+  <meta name="description" content="Light Video Downloader collects no personal data: no account, no analytics, no telemetry. It only contacts the sites whose links you paste.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .policy { max-width: 44rem; padding-top: 40px; padding-bottom: 24px; }
+    .policy h1 { margin: 0 0 8px; }
+    .policy .updated { margin: 0 0 28px; color: var(--muted); }
+    .policy .summary { margin: 0 0 32px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; }
+    .policy .summary p { margin: 0; }
+    .policy h2 { margin: 36px 0 8px; }
+    .policy li { margin-bottom: 6px; }
+    .policy code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28"> Light Video Downloader</a>
+      <nav>
+        <a href="./">Home</a>
+        <a href="https://github.com/lucasriechelmann/LightVideoDownloader">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap policy">
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated 12 December 2026. Applies to every edition of Light Video Downloader: the Microsoft Store edition and builds from the source code on GitHub.</p>
+
+    <div class="summary">
+      <p><strong>Light Video Downloader doesn't collect, store or share any personal data.</strong> There's no account, no sign-in, no analytics, no telemetry and no ads. Your settings and downloads stay on your PC.</p>
+    </div>
+
+    <h2>What stays on your PC</h2>
+    <ul>
+      <li><strong>Settings</strong>: your download folder, default formats, number of simultaneous downloads, theme and cookie choice, in a <code>settings.json</code> file in the app's data folder.</li>
+      <li><strong>Downloads</strong>: the videos and audio you download, saved to the folder you choose.</li>
+      <li>The download list is kept only while the app is open; nothing about what you downloaded is saved.</li>
+    </ul>
+
+    <h2>Which servers the app talks to</h2>
+    <ul>
+      <li><strong>The sites whose links you paste.</strong> When you press Analyze or Download, the app (through the bundled yt-dlp program) requests that page and its media from the site, the way a web browser would. Those sites see your IP address and the request, as they would if you visited them, and their own privacy policies apply.</li>
+      <li><strong>Thumbnails</strong> shown in the app are loaded from the image addresses those sites provide.</li>
+      <li><strong>Edition differences.</strong> The Microsoft Store edition includes yt-dlp, FFmpeg and Deno in the package and contacts no other server. Builds from GitHub source download these three tools from their GitHub release pages on first run, and "Check for updates" asks GitHub for a newer yt-dlp.</li>
+      <li>The app sends nothing to the developer. There's no update check of its own, no crash reporting and no usage statistics.</li>
+    </ul>
+
+    <h2>Cookies from your browser (optional, off by default)</h2>
+    <p>Some videos are only available when you're signed in (for example private or age-restricted videos). If you choose a browser under <em>Settings → Use cookies from browser</em>, yt-dlp reads that browser's cookies on your PC and sends them only to the site you're downloading from, as the browser itself would. The cookies are not copied, stored by the app or sent anywhere else. Choose "None" to turn this off.</p>
+
+    <h2>Children</h2>
+    <p>The app collects no information from anyone, including children.</p>
+
+    <h2>Your rights and contact</h2>
+    <p>Because the app holds no personal data, there's nothing to access, export or delete beyond the files on your own PC. Uninstalling the Store edition removes its settings. For questions, open an issue at <a href="https://github.com/lucasriechelmann/LightVideoDownloader/issues">github.com/lucasriechelmann/LightVideoDownloader/issues</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be published at this address with a new date.</p>
+  </main>
+</body>
+</html>

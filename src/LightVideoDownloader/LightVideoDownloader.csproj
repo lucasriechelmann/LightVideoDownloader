@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
     <Authors>Lucas Riechelmann Ramos</Authors>
     <Copyright>Copyright (c) 2026 Lucas Riechelmann Ramos</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

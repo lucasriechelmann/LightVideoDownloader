@@ -51,7 +51,9 @@ public partial class SettingsPageViewModel : ViewModelBase, IPage
     [ObservableProperty] private string _cookiesBrowser = NoCookies;
     [ObservableProperty] private string? _updateOutput;
 
-    public string ToolsLocation => AppPaths.ToolsDir;
+    public string ToolsLocation => _tools.IsBundled ? AppPaths.BundledToolsDir : AppPaths.ToolsDir;
+    public bool CanUpdateYtDlp => _tools.CanUpdateYtDlp;
+    public bool IsStoreEdition => _tools.IsBundled;
     public string YtDlpLocation => _tools.YtDlpPath ?? "Not installed";
     public string FfmpegLocation => _tools.FfmpegDir ?? "Not installed";
     public string DenoLocation => _tools.DenoPath ?? "Not installed";

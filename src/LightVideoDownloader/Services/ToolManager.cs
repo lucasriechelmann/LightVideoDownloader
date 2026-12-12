@@ -17,6 +17,12 @@ public interface IToolManager
     string? DenoPath { get; }
     bool IsReady { get; }
 
+    /// <summary>False in the Store build: its tools ship inside the package and update with it.</summary>
+    bool CanUpdateYtDlp { get; }
+
+    /// <summary>True when the tools ship with the app (Store build) instead of being downloaded.</summary>
+    bool IsBundled { get; }
+
     /// <summary>Downloads whichever of yt-dlp / ffmpeg / deno are missing. Reports human-readable status.</summary>
     Task EnsureToolsAsync(IProgress<string> status, CancellationToken ct);
 
@@ -26,6 +32,8 @@ public interface IToolManager
 
 /// <summary>
 /// Locates yt-dlp, ffmpeg and deno in the app's tools folder (or on PATH) and downloads them on first run.
+/// In bundled mode (the Microsoft Store build) the tools ship inside the package: nothing is downloaded or
+/// self-updated, because Store policy forbids fetching executable code after install.
 /// </summary>
 public sealed class ToolManager : IToolManager
 {
@@ -38,13 +46,18 @@ public sealed class ToolManager : IToolManager
 
     private readonly string _toolsDir;
     private readonly HttpClient _http;
+    private readonly bool _bundled;
 
-    public ToolManager(string toolsDir, HttpClient http)
+    public ToolManager(string toolsDir, HttpClient http, bool bundled = false)
     {
         _toolsDir = toolsDir;
         _http = http;
+        _bundled = bundled;
         Resolve();
     }
+
+    public bool IsBundled => _bundled;
+    public bool CanUpdateYtDlp => !_bundled;
 
     public string? YtDlpPath { get; private set; }
     public string? FfmpegDir { get; private set; }
@@ -79,19 +92,27 @@ public sealed class ToolManager : IToolManager
         YtDlpPath = File.Exists(local) ? local : null;
 
         // On Linux a distro ffmpeg is usually better integrated; prefer it when present.
+        // A bundled build uses only its own copies, so it behaves the same on every PC.
         var localFfmpeg = Path.Combine(_toolsDir, "ffmpeg" + Exe);
-        var pathFfmpeg = FindOnPath("ffmpeg");
+        var pathFfmpeg = _bundled ? null : FindOnPath("ffmpeg");
         var ffmpeg = IsWindows
             ? (File.Exists(localFfmpeg) ? localFfmpeg : pathFfmpeg)
             : (pathFfmpeg ?? (File.Exists(localFfmpeg) ? localFfmpeg : null));
         FfmpegDir = ffmpeg is null ? null : Path.GetDirectoryName(ffmpeg);
 
         var localDeno = Path.Combine(_toolsDir, "deno" + Exe);
-        DenoPath = File.Exists(localDeno) ? localDeno : FindOnPath("deno");
+        DenoPath = File.Exists(localDeno) ? localDeno : _bundled ? null : FindOnPath("deno");
     }
 
     public async Task EnsureToolsAsync(IProgress<string> status, CancellationToken ct)
     {
+        if (_bundled)
+        {
+            Resolve();
+            status.Report(IsReady ? "Tools ready" : "The download tools are missing from this installation. Reinstall the app.");
+            return;
+        }
+
         Directory.CreateDirectory(_toolsDir);
         var arch = RuntimeInformation.OSArchitecture;
 
@@ -136,6 +157,7 @@ public sealed class ToolManager : IToolManager
 
     public async Task<string> UpdateYtDlpAsync(CancellationToken ct)
     {
+        if (_bundled) return "Self-update is not part of this edition: yt-dlp ships with the app and updates through the Microsoft Store.";
         if (YtDlpPath is null) return "yt-dlp is not installed.";
         var psi = new ProcessStartInfo(YtDlpPath)
         {
