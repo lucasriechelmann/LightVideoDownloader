@@ -3,16 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Light Video Downloader</title>
-  <meta name="description" content="A free Windows app to download videos, audio and playlists in the format you choose. No account, no ads.">
+  <title>Light Video Downloader: save videos, audio and playlists</title>
+  <meta name="description" content="A free, open-source app for Windows and Linux. Paste a link, pick a format, download: MP4, MKV or WEBM video, or MP3, M4A, OPUS, FLAC or WAV audio. Playlists too. No account, no ads.">
+  <meta property="og:title" content="Light Video Downloader">
+  <meta property="og:description" content="Paste a link, pick a format, download. Free, no account, no ads.">
+  <meta property="og:image" content="https://lucasriechelmann.github.io/LightVideoDownloader/img/1-analyze.png">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
   <style>
-    .hero { padding-top: 48px; padding-bottom: 24px; max-width: 44rem; }
-    .hero img { display: block; margin-bottom: 16px; }
-    .hero h1 { margin: 0 0 8px; }
-    .hero p { color: var(--muted); }
-    .hero li { margin-bottom: 6px; }
+    .hero { padding-top: 56px; text-align: center; }
+    .hero .badge-icon { display: block; margin: 0 auto 18px; filter: drop-shadow(0 8px 24px rgba(79, 110, 232, 0.35)); }
+    .hero h1 { margin: 0 auto 14px; max-width: 18ch; }
+    .hero .lead { margin: 0 auto; }
+    .hero .actions { justify-content: center; }
+    .hero .shot { margin-top: 40px; }
+    .glow { position: relative; isolation: isolate; }
+    .glow::before {
+      content: ""; position: absolute; inset: 8% 6% -4%; z-index: -1;
+      background: linear-gradient(120deg, #38bdf8, #4f7cf0 50%, #6d4ae8);
+      filter: blur(70px); opacity: 0.35; border-radius: 40px;
+    }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 18px 0 0; padding: 0; list-style: none; }
+    .pills li { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 0.9rem; }
+    .grid .ico { font-size: 1.5rem; line-height: 1; display: block; margin-bottom: 10px; }
+    .tour { display: grid; gap: 56px; }
+    .tour figure { margin: 0; display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: center; }
+    .tour figure:nth-child(even) { grid-template-columns: 1.6fr 1fr; }
+    .tour figure:nth-child(even) figcaption { order: 2; }
+    .tour figcaption h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .tour figcaption p { margin: 0; color: var(--muted); }
+    .tour img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25); }
+    @media (max-width: 760px) {
+      .tour figure, .tour figure:nth-child(even) { grid-template-columns: 1fr; gap: 16px; }
+      .tour figure:nth-child(even) figcaption { order: 0; }
+    }
+    .get .grid article h3 { font-size: 1.15rem; }
+    .get .grid article p + p { margin-top: 10px; }
+    .get pre { margin: 10px 0 0; padding: 10px 12px; background: var(--code); border-radius: 8px; overflow-x: auto; font: 0.82rem/1.5 "Cascadia Mono", Consolas, monospace; }
+    .get .note { max-width: none; }
+    .soon { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--note); border: 1px solid var(--note-line); color: var(--text); vertical-align: middle; }
+    .center { text-align: center; }
+    main > section.wrap { padding-top: 72px; }
+    main > section.wrap.hero { padding-top: 56px; }
+    main > section h2.center { margin-bottom: 28px; }
+    footer { margin-top: 72px; }
   </style>
 </head>
 <body>
@@ -20,25 +54,98 @@
     <div class="wrap bar">
       <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28"> Light Video Downloader</a>
       <nav>
+        <a href="#features">Features</a>
+        <a href="#tour">Tour</a>
+        <a href="#get">Download</a>
         <a href="privacy.html">Privacy</a>
         <a href="https://github.com/lucasriechelmann/LightVideoDownloader">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap hero">
-    <img src="icon.png" alt="Light Video Downloader icon" width="96" height="96">
-    <h1>Light Video Downloader</h1>
-    <p>Download videos, audio and playlists in the format you choose. Free, no account, no ads.</p>
-    <ul>
-      <li>Paste a link, preview it, pick a format, download.</li>
-      <li>Video: MP4, MKV or WEBM, from 360p up to the best available quality.</li>
-      <li>Audio only: MP3, M4A, OPUS, FLAC or WAV.</li>
-      <li>Playlists: choose which entries to download.</li>
-      <li>A download queue with progress, speed and time left.</li>
-    </ul>
-    <p>Only download content you own or have permission to download.</p>
-    <p><a href="https://github.com/lucasriechelmann/LightVideoDownloader/issues">Support and feedback</a> · <a href="privacy.html">Privacy policy</a> · Open source under the MIT License</p>
+  <main>
+    <section class="wrap hero">
+      <img class="badge-icon" src="icon.png" alt="" width="96" height="96">
+      <h1>Paste a link. Pick a format. Download.</h1>
+      <p class="lead">Light Video Downloader saves videos, audio and whole playlists in the format you choose. Free and open source, with no account and no ads.</p>
+      <div class="actions">
+        <a class="button primary" href="#get">Get the app</a>
+        <a class="button" href="https://github.com/lucasriechelmann/LightVideoDownloader">View on GitHub</a>
+      </div>
+      <ul class="pills">
+        <li>Windows 10 &amp; 11</li>
+        <li>Linux</li>
+        <li>MIT License</li>
+      </ul>
+      <div class="shot glow">
+        <picture>
+          <source srcset="img/4-audio-light.png" media="(prefers-color-scheme: light)">
+          <img src="img/1-analyze.png" width="1920" height="1080" alt="Light Video Downloader after analyzing a link: the video's thumbnail, title and length, with format, quality and download folder below">
+        </picture>
+      </div>
+    </section>
+
+    <section class="wrap" id="features">
+      <h2 class="center">Everything you need, nothing you don't</h2>
+      <div class="grid">
+        <article><span class="ico" aria-hidden="true">🎬</span><h3>Video your way</h3><p>MP4, MKV or WEBM, at the best available quality or capped at 2160p, 1440p, 1080p, 720p, 480p or 360p. MP4 prefers H.264 and AAC so it plays everywhere.</p></article>
+        <article><span class="ico" aria-hidden="true">🎧</span><h3>Just the audio</h3><p>MP3, M4A, OPUS, FLAC or WAV, at the best available quality or 320, 192 or 128 kbps.</p></article>
+        <article><span class="ico" aria-hidden="true">📃</span><h3>Whole playlists</h3><p>Paste a playlist link to see every entry with its length, then tick the ones you want, or select all.</p></article>
+        <article><span class="ico" aria-hidden="true">⏬</span><h3>A real download queue</h3><p>Progress, speed and time left for every item. Cancel any of them, and choose how many run at once.</p></article>
+        <article><span class="ico" aria-hidden="true">🌐</span><h3>Works with many sites</h3><p>YouTube, Facebook, Instagram, TikTok, X and many more. For videos that need you signed in, it can use your browser's cookies (optional, off by default).</p></article>
+        <article><span class="ico" aria-hidden="true">🔒</span><h3>Private by design</h3><p>No account, no ads, no analytics, no telemetry. The app only contacts the sites whose links you paste. <a href="privacy.html">Privacy policy</a></p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="tour">
+      <h2 class="center">A quick tour</h2>
+      <div class="tour">
+        <figure>
+          <figcaption><h3>Preview before you download</h3><p>Press Analyze to see the title, channel, thumbnail and length, so you know you have the right video before choosing a format.</p></figcaption>
+          <img src="img/1-analyze.png" width="1920" height="1080" loading="lazy" alt="A single video analyzed, showing its thumbnail, title, channel and length">
+        </figure>
+        <figure>
+          <figcaption><h3>Pick from a playlist</h3><p>Every entry is listed with its length. Tick a few, or select all, and they download with the same format.</p></figcaption>
+          <img src="img/2-playlist.png" width="1920" height="1080" loading="lazy" alt="A 17-video playlist with four entries ticked">
+        </figure>
+        <figure>
+          <figcaption><h3>Several at once</h3><p>Downloads run side by side in a queue. Open the folder of a finished one with one click.</p></figcaption>
+          <img src="img/3-queue.png" width="1920" height="1080" loading="lazy" alt="The download queue with one MP3 completed, one converting, one starting and one waiting">
+        </figure>
+        <figure>
+          <figcaption><h3>Light or dark, like Windows</h3><p>A Windows 11 Fluent design with Mica that follows your system theme, and remembers your choices between runs.</p></figcaption>
+          <img src="img/4-audio-light.png" width="1920" height="1080" loading="lazy" alt="The app in light mode with Audio only selected, MP3 at 320 kbps">
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap get" id="get">
+      <h2 class="center">Get the app</h2>
+      <div class="grid">
+        <article>
+          <h3>Microsoft Store <span class="soon">Coming soon</span></h3>
+          <p>The Store edition is in certification. It includes everything it needs, installs in one click and updates automatically.</p>
+        </article>
+        <article>
+          <h3>Build from source</h3>
+          <p>Windows or Linux, with the <a href="https://dotnet.microsoft.com/download">.NET 10 SDK</a>:</p>
+          <pre>git clone https://github.com/lucasriechelmann/LightVideoDownloader
+cd LightVideoDownloader
+dotnet run --project src/LightVideoDownloader</pre>
+          <p>On first run it downloads yt-dlp, FFmpeg and Deno into its own folder.</p>
+        </article>
+        <article>
+          <h3>Help and feedback</h3>
+          <p>Found a site that doesn't work, or have an idea? <a href="https://github.com/lucasriechelmann/LightVideoDownloader/issues">Open an issue on GitHub</a>.</p>
+        </article>
+      </div>
+      <p class="note fine">Please download only content you own or have permission to download, and respect each site's terms of service. Light Video Downloader is an independent app and is not affiliated with, endorsed by or sponsored by any of the sites it works with.</p>
+    </section>
   </main>
+
+  <footer class="wrap">
+    <p>Light Video Downloader · MIT License · © 2026 Lucas Riechelmann Ramos · <a href="privacy.html">Privacy policy</a> · <a href="https://github.com/lucasriechelmann/LightVideoDownloader">Source code</a></p>
+    <p class="fine">Built on <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>, <a href="https://ffmpeg.org/">FFmpeg</a> and <a href="https://deno.com/">Deno</a>. Screenshots show Blender Foundation open movies (Creative Commons).</p>
+  </footer>
 </body>
 </html>
