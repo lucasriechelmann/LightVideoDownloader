@@ -57,3 +57,12 @@ tests/LightVideoDownloader.Tests/   xUnit tests for the core logic and view mode
 ```
 
 Please only download content you have the right to download.
+
+## License
+
+[MIT](LICENSE) © 2026 Lucas Riechelmann Ramos
+
+The tools the app downloads at first run are not part of this repository and keep their own licenses:
+yt-dlp ([Unlicense](https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE)),
+FFmpeg builds from BtbN ([GPL](https://github.com/BtbN/FFmpeg-Builds)),
+Deno ([MIT](https://github.com/denoland/deno/blob/main/LICENSE.md)).
