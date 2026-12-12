@@ -104,8 +104,13 @@ video downloader · audio downloader · mp3 converter · mp4 · playlist downloa
 Leave empty: the Store's standard license applies.
 
 ### Screenshots
-`build/store/screenshots/*.png`, 1920×1080, taken from the Debug build with `LVD_DATA_DIR` pointing at a scratch
-folder (never real data), using Creative Commons content (Blender's open movies). Captions: generic, no brand names.
+`build/store/screenshots/*.png`, 1920×1080, made with `build/store/screenshots/shoot.ps1` (Debug build on a scratch
+data folder via `LVD_DATA_DIR`, never real data), using Blender Foundation open movies (Creative Commons). Upload in
+this order, with these captions:
+1. `1-analyze.png`: Paste a link to see the title, thumbnail and length
+2. `2-playlist.png`: Pick the playlist entries you want
+3. `3-queue.png`: Download several at once, as MP3 or any format you choose
+4. `4-audio-light.png`: Keep just the audio, in light or dark mode
 
 ### Store logos
 Optional. Without them, the Store uses the package logos (`build/store/Assets/`).
