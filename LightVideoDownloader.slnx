@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LightVideoDownloader/LightVideoDownloader.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LightVideoDownloader.Tests/LightVideoDownloader.Tests.csproj" />
+  </Folder>
+</Solution>

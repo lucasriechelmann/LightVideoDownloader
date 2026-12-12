@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LightVideoDownloader.ViewModels"
+        xmlns:ui="using:FluentAvalonia.UI.Controls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="720"
+        x:Class="LightVideoDownloader.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Light Video Downloader"
+        Width="1040" Height="760" MinWidth="640" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        TransparencyLevelHint="Mica, AcrylicBlur, None"
+        TransparencyBackgroundFallback="{DynamicResource SolidBackgroundFillColorBaseBrush}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Space for the title bar Avalonia draws over Mica when the client area is extended (Windows only). -->
+        <Border x:Name="TitleBar" Height="40" IsVisible="False" IsHitTestVisible="False" />
+
+        <ui:FAInfoBar Grid.Row="1" Margin="12,4,12,8"
+                      IsOpen="{Binding IsToolsMessageOpen}"
+                      Severity="{Binding ToolsSeverity}"
+                      Title="Download tools"
+                      Message="{Binding ToolsMessage}"
+                      IsClosable="{Binding !IsToolsBusy}" />
+
+        <ui:FANavigationView Grid.Row="2"
+                             PaneDisplayMode="Left"
+                             OpenPaneLength="220"
+                             IsSettingsVisible="False"
+                             IsBackButtonVisible="False"
+                             MenuItemsSource="{Binding MenuPages}"
+                             FooterMenuItemsSource="{Binding FooterPages}"
+                             SelectedItem="{Binding SelectedPage, Mode=TwoWay}"
+                             Content="{Binding SelectedPage.Page}">
+            <ui:FANavigationView.MenuItemTemplate>
+                <DataTemplate DataType="vm:NavPage">
+                    <ui:FANavigationViewItem Content="{Binding Title}">
+                        <ui:FANavigationViewItem.IconSource>
+                            <ui:FASymbolIconSource Symbol="{Binding Icon}" />
+                        </ui:FANavigationViewItem.IconSource>
+                    </ui:FANavigationViewItem>
+                </DataTemplate>
+            </ui:FANavigationView.MenuItemTemplate>
+        </ui:FANavigationView>
+    </Grid>
+</Window>

@@ -1,0 +1,59 @@
+# Light Video Downloader
+
+A small Windows 11–style desktop app for downloading videos and audio from **YouTube, Facebook, Instagram, TikTok and X**, including whole playlists. Runs on Windows and Linux.
+
+Built with Avalonia 12, FluentAvalonia (Windows 11 controls, Mica) and CommunityToolkit.Mvvm. Downloading is done by [yt-dlp](https://github.com/yt-dlp/yt-dlp), with ffmpeg for merging/converting.
+
+## Features
+
+- Paste a link → **Analyze** → preview (title, thumbnail, duration).
+- Playlists: pick which entries to download (Select all / none).
+- **Video**: MP4, MKV, WEBM — Best, 2160p, 1440p, 1080p, 720p, 480p, 360p.
+- **Audio**: MP3, M4A, OPUS, FLAC, WAV — Best, 320, 192, 128 kbps.
+- Choose and remember the download folder.
+- Download queue with progress, speed, ETA, cancel, open folder; 1–5 simultaneous downloads.
+- Settings: default formats, theme (System/Light/Dark), cookies from your browser (for private / logged-in content), update yt-dlp.
+
+## First run
+
+The app downloads the tools it needs into its data folder automatically:
+
+| Tool | Why | Source |
+|---|---|---|
+| yt-dlp | does the downloading | github.com/yt-dlp/yt-dlp releases |
+| ffmpeg / ffprobe | merges video+audio, converts audio | github.com/BtbN/FFmpeg-Builds releases |
+| Deno | JavaScript runtime yt-dlp needs for full YouTube support | github.com/denoland/deno releases |
+
+Tools folder: `%LOCALAPPDATA%\LightVideoDownloader\tools` (Windows) or `~/.local/share/LightVideoDownloader/tools` (Linux).
+If yt-dlp / ffmpeg / deno are already on your `PATH` they are used instead (on Linux the system ffmpeg is preferred). On Linux, `tar` with xz support is required to unpack ffmpeg (present on all mainstream distros).
+
+If a site stops working, use **Settings → yt-dlp → Check for updates**.
+
+## Build & run
+
+Requires the .NET 10 SDK.
+
+```powershell
+dotnet run --project src/LightVideoDownloader
+dotnet test
+```
+
+Publish a self-contained build:
+
+```powershell
+dotnet publish src/LightVideoDownloader -c Release -r win-x64 --self-contained
+dotnet publish src/LightVideoDownloader -c Release -r linux-x64 --self-contained
+```
+
+## Project layout
+
+```
+src/LightVideoDownloader/
+  Models/        options, media info, settings
+  Services/      yt-dlp argument builder, output parsers, tool manager, process runner, queue, settings
+  ViewModels/    MVVM Toolkit view models (Main, Download page, Settings page, queue items)
+  Views/         Avalonia/FluentAvalonia XAML
+tests/LightVideoDownloader.Tests/   xUnit tests for the core logic and view models
+```
+
+Please only download content you have the right to download.
