@@ -3,6 +3,7 @@ Renders every icon from one master drawing, so the app and the Store never disag
   src/LightVideoDownloader/Assets/app-icon.svg  (master)
     -> Assets/app-icon.png (256 px) and Assets/app-icon.ico (16-256 px PNG frames)
     -> build/store/Assets/*.png (Store logos at scale-100/200 and targetsize-16..256, plated and unplated)
+    -> build/linux/icons/<size>.png (hicolor theme icons for the .deb, 16-512 px)
 
 Needs Inkscape (renders the SVG). Run from the repo root:  python -I build/make-icons.py
 """
@@ -18,6 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MASTER = os.path.join(ROOT, "src", "LightVideoDownloader", "Assets", "app-icon.svg")
 APP_ASSETS = os.path.join(ROOT, "src", "LightVideoDownloader", "Assets")
 STORE_ASSETS = os.path.join(ROOT, "build", "store", "Assets")
+LINUX_ICONS = os.path.join(ROOT, "build", "linux", "icons")
 
 INKSCAPE_CANDIDATES = [
     shutil.which("inkscape"),
@@ -100,6 +102,11 @@ def main() -> None:
     for n in (16, 24, 32, 48, 256):
         for suffix in ("", "_altform-unplated"):
             render(full(n), store.format(f"Square44x44Logo.targetsize-{n}{suffix}"), n, n)
+
+    # Linux hicolor icons for the .deb.
+    os.makedirs(LINUX_ICONS, exist_ok=True)
+    for n in (16, 24, 32, 48, 64, 128, 256, 512):
+        render(full(n), os.path.join(LINUX_ICONS, f"{n}.png"), n, n)
 
     print(f"wrote {APP_ASSETS}\\app-icon.ico, app-icon.png and {len(os.listdir(STORE_ASSETS))} Store logos")
 

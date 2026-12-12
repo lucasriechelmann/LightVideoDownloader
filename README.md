@@ -41,7 +41,23 @@ updates (rebuild with `-RefreshTools` before each release). Licence notices for 
 - Partner Center identity: `build/store/identity.json`
 - Listing text, certification notes and IARC answers: `build/store/listing.md`
 - Privacy policy and website: `docs/` (GitHub Pages)
-- Icons: `python -I build/make-icons.py` renders the app `.ico` and every Store logo from `src/LightVideoDownloader/Assets/app-icon.svg` (needs Inkscape)
+- Icons: `python -I build/make-icons.py` renders the app `.ico`, every Store logo and the Linux icons from `src/LightVideoDownloader/Assets/app-icon.svg` (needs Inkscape)
+
+## Debian / Ubuntu / Linux Mint package
+
+`python -I build/build-deb.py` builds `artifacts/deb/light-video-downloader_<version>_amd64.deb` (add `--arch arm64`
+for 64-bit ARM, `--skip-tests` to skip the test run). It runs on Windows or Linux and needs only the .NET 10 SDK, not
+dpkg. The package is self-contained (no .NET install needed) and adds a menu entry and icon. Install it with:
+
+```bash
+sudo apt install ./light-video-downloader_1.0.0_amd64.deb
+```
+
+It installs to `/opt/light-video-downloader` with `light-video-downloader` on the `PATH`. As with the other builds,
+yt-dlp and Deno are downloaded on first run; `ffmpeg` is a recommended dependency, so apt installs the distribution's
+FFmpeg, which the app prefers. Remove with `sudo apt remove light-video-downloader`; your settings and tools stay in
+`~/.local/share/LightVideoDownloader`. Tested on Ubuntu 26.04; the dependencies also cover Ubuntu 22.04/24.04, Linux
+Mint 21/22 and Debian 12/13.
 
 ## Build & run
 
