@@ -124,10 +124,10 @@ Optional. Without them, the Store uses the package logos (`build/store/Assets/`)
 
 > Light Video Downloader is a .NET 10 desktop app (Avalonia UI), packaged as MSIX with the runFullTrust capability. No account or sign-in is needed.
 >
-> To test: paste https://www.youtube.com/watch?v=aqz-KE-bpKQ (Big Buck Bunny, Blender Foundation, Creative Commons Attribution) into the Link box and press Analyze. Choose Video or Audio only and a format, then press Download. The file is saved to the folder shown under "Save to" (the user's Videos folder by default) and "Open folder" opens it.
+> To test: paste https://www.youtube.com/watch?v=aqz-KE-bpKQ (Big Buck Bunny, Blender Foundation, Creative Commons Attribution) into the Link box and press Analyze. Choose Video or Audio only and a format, then press Download. The file is saved to the folder shown under "Save to" (the user's Videos folder by default) and the folder button next to a finished download opens it.
 >
 > The download engine is yt-dlp (Unlicense), with FFmpeg (LGPL build) for merging and audio conversion and Deno (MIT) as the JavaScript runtime yt-dlp needs for some sites. All three are included unmodified in the package's tools folder, with their licences and source locations in tools\THIRD-PARTY-NOTICES.txt. The Store edition detects that it runs packaged and never downloads or updates executables: new tool versions arrive only as Store updates.
 >
 > The app makes no network requests of its own: no update check, no telemetry, no ads. It only contacts the sites whose links the user pastes. The optional "Use cookies from browser" setting (off by default) lets yt-dlp read the chosen browser's cookies locally, for videos that need the user to be signed in; they are sent only to that site.
 >
-> The app tells users to download only content they own or have permission to download, and states it is not affiliated with the sites it works with. Nothing is sold and no features are locked.
+> The Store listing and the website tell users to download only content they own or have permission to download, and state that the app is not affiliated with the sites it works with. Nothing is sold and no features are locked.
